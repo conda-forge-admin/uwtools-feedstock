@@ -14,8 +14,8 @@ source:
     - 0001-use-short-hostname-in-ssl-test.patch
 
 build:
-  number: 0
-  skip: win
+  number: 1
+  skip: win or match(python, "<3.11") or match(python, ">=3.15")
   script:
     env:
       # setup.py resolves this relative to src, not the conda-forge recipe.
@@ -27,7 +27,7 @@ build:
 
 requirements:
   host:
-    - python ${{ python_min }}.*
+    - python
     - pip
     - setuptools
   run:
@@ -51,7 +51,6 @@ tests:
         - uwtools.api.template
         - uwtools.cli
       pip_check: true
-      python_version: ${{ python_min }}.*
   - script:
       - uw --version
       - uw --help
@@ -62,7 +61,6 @@ tests:
       - python -m pytest --import-mode=importlib -q --pyargs uwtools.tests
     requirements:
       run:
-        - python ${{ python_min }}.*
         - pytest
     files:
       source:
